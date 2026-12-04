@@ -1,0 +1,11 @@
+name: broad2
+on:
+  push:
+    branches: [main]
+permissions:
+  packages: read
+jobs:
+  broad2:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo broad2
