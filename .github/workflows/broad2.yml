@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
 permissions:
-  packages: read
+  packages: write
 jobs:
   broad2:
     runs-on: ubuntu-latest
