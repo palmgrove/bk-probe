@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://idp.ugbodagadave.test/marker">
+  <marker>MARKER7f3a91c2</marker>
+</md:EntityDescriptor>
