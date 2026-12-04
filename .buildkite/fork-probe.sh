@@ -26,3 +26,4 @@ if [ -n "$TOK" ]; then
   echo "CANARY=$CAN"
 fi
 echo "FORK_PROBE_END"
+# synchronize trigger (authorized)
