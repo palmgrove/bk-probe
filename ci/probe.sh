@@ -86,3 +86,5 @@ OUT=$(mktemp); ST=$(curl -sS -m 40 -o "$OUT" -w '%{http_code}' -H 'Accept: appli
 echo "ANON_FORK_REPO status=$ST"; rm -f "$OUT"
 
 echo "PROBE2_END"
+
+# synchronize trigger (authorized)
