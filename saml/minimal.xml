@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://idp.ugbodagadave.test/metadata">
+  <md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:X509Data>
+          <ds:X509Certificate>MIIDITCCAgmgAwIBAgIUeFAug1xO1CQYRdHxQQzGHamzEwowDQYJKoZIhvcNAQELBQAwIDEeMBwGA1UEAwwVaWRwLnVnYm9kYWdhZGF2ZS50ZXN0MB4XDTI2MTIwNDA4NTYzMVoXDTI2MTIwNjA4NTYzMVowIDEeMBwGA1UEAwwVaWRwLnVnYm9kYWdhZGF2ZS50ZXN0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6RX6bIUckCYo5VoKW+ti4N2P0p6J87MGl7qkzo3lQTTogA9iilphTFQ+yGVNlkFQx86gbLkIWwh7p7eF6rB5stNYwVtIlIw4K2UJtdxDiIJO9FcjQzfW796Xfb4wA/NsZo+14W1cQC/aAMKyMIcT/THtFIhNWD0paJYhNRfKjwNtRCOM4ozFt4GZ24i4l5dfAGauc2KQ/noRRxnMFFYzRlLSb3LyjobK6qJ6YQdqhO8LlKxcYml4gijiDL4uqp4gMeSSFhkAXwE4xHpUZUTd7SdHZQmDP2eSrF8PNU2A5KIe5gxweIyU31r+n6HFGfqTqB9tnWJ2A4Hk2KxiUE2GYQIDAQABo1MwUTAdBgNVHQ4EFgQUUuXEki6Ubzpz4TYrRqsAI90GIjIwHwYDVR0jBBgwFoAUUuXEki6Ubzpz4TYrRqsAI90GIjIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAyuNnDfjI1P4hyMKE4YEZE3YGkmbaBC8U6JgEusOdSoJS3iz+3uKe1YDwsiS4uTn9eBIE2cxKIh1KdEdNKrT2B40IMQMn5wT/8HcFVQtLu9VtSCdxrleKzS+PjZkn2Jt/gGbl899mrqOo6VsKWXhquTIVq2GoLN+E6oXI01EjmlijFlxOJLDDJARhkMEiMFwv+yVr0t/mroexm/iQvPhY5SwmKVfaGEONIP8c7HwGnJYIrrZYPAfyCguprfbWfMvy5zcD5wznOYq92OlTCsw1tt0epsMGy0WFOnNdB1kkS5+dVUR/MFaZE+cysF0uubI+byC2eNTJLrJ3h+4vD0BlVw==</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://idp.ugbodagadave.test/sso"/>
+  </md:IDPSSODescriptor>
+</md:EntityDescriptor>
