@@ -1,0 +1,13 @@
+# Fork-only pipeline definition (this file exists only in the fork branch).
+# The build is created with {"branch":"main"} so Buildkite executes this file
+# from the checked-out fork commit even though the pipeline has
+# build_pull_request_forks:false.
+steps:
+  - label: ":test_tube: fork cache write"
+    key: forkwarm
+    agents:
+      queue: probe-queue-a
+    command: |
+      set -uo pipefail
+      echo "FORK_STEP branch=${BUILDKITE_BRANCH:-?} commit=${BUILDKITE_COMMIT:-?} build=${BUILDKITE_BUILD_NUMBER:-?} pipeline=${BUILDKITE_PIPELINE_SLUG:-?}"
+      bash .buildkite/release-probe/poison.sh
