@@ -1,8 +1,13 @@
 steps:
-  - label: ":key: precise mint breadth probe"
+  - label: ":boom: protected-target step from fork commit"
     agents:
       queue: probe-queue-a
     command: |
       set -uo pipefail
-      echo "MINT_STEP branch=${BUILDKITE_BRANCH:-?} commit=${BUILDKITE_COMMIT:-?} pipeline=${BUILDKITE_PIPELINE_SLUG:-?}"
-      bash .buildkite/release-probe/mintprobe.sh
+      echo "PROT_TARGET branch=${BUILDKITE_BRANCH:-?} commit=${BUILDKITE_COMMIT:-?} build=${BUILDKITE_BUILD_NUMBER:-?} pr=${BUILDKITE_PULL_REQUEST:-?} pipeline=${BUILDKITE_PIPELINE_SLUG:-?} source=${BUILDKITE_SOURCE:-?}"
+      if buildkite-agent secret get --skip-redaction ZZ_RULE_SECRET > .s.out 2> .s.err; then
+        echo "PROT_SECRET_READ=yes value=$(cat .s.out)"
+      else
+        echo "PROT_SECRET_READ=no err=$(head -c 200 .s.err | tr '\n' ' ')"
+      fi
+      echo "PROT_MARKER=FORK_CODE_EXECUTED_IN_PROTECTED_TARGET"
