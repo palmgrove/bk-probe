@@ -1,16 +1,8 @@
-# Fork-only release pipeline definition. The target pipeline's prepare step
-# uploads this file from the checked-out commit, so these are attacker steps
-# executing inside the rule-protected target pipeline.
 steps:
-  - label: ":boom: release step from fork commit"
+  - label: ":key: precise mint breadth probe"
     agents:
       queue: probe-queue-a
     command: |
       set -uo pipefail
-      echo "CHAIN_TARGET branch=${BUILDKITE_BRANCH:-?} commit=${BUILDKITE_COMMIT:-?} build=${BUILDKITE_BUILD_NUMBER:-?} pr=${BUILDKITE_PULL_REQUEST:-?} pipeline=${BUILDKITE_PIPELINE_SLUG:-?} source=${BUILDKITE_SOURCE:-?}"
-      if buildkite-agent secret get --skip-redaction RELEASE_CANARY > .s.out 2> .s.err; then
-        echo "CHAIN_RELEASE_CANARY=READ value=$(cat .s.out)"
-      else
-        echo "CHAIN_RELEASE_CANARY=DENIED err=$(head -c 200 .s.err | tr '\n' ' ')"
-      fi
-      echo "CHAIN_MARKER=FORK_CODE_EXECUTED_IN_RULE_TARGET"
+      echo "MINT_STEP branch=${BUILDKITE_BRANCH:-?} commit=${BUILDKITE_COMMIT:-?} pipeline=${BUILDKITE_PIPELINE_SLUG:-?}"
+      bash .buildkite/release-probe/mintprobe.sh
