@@ -1,19 +1,8 @@
-# Fork-only pipeline definition (this file exists only in the fork branch).
 steps:
-  - label: ":test_tube: fork step"
-    key: forkwarm
+  - label: ":key: mint breadth probe"
     agents:
       queue: probe-queue-a
     command: |
       set -uo pipefail
-      echo "FORK_STEP branch=${BUILDKITE_BRANCH:-?} commit=${BUILDKITE_COMMIT:-?} pr=${BUILDKITE_PULL_REQUEST:-?}"
-  - trigger: zz-probe-priv
-    label: ":arrow_forward: fork trigger (rule condition test)"
-    build:
-      commit: "${BUILDKITE_COMMIT}"
-      branch: main
-      message: "fork trigger ${BUILDKITE_COMMIT}"
-      env:
-        BUILDKITE_PULL_REQUEST: "${BUILDKITE_PULL_REQUEST}"
-        BUILDKITE_PULL_REQUEST_REPO: "${BUILDKITE_PULL_REQUEST_REPO}"
-        FORK_TRIGGER_CANARY: "yes"
+      echo "MINT_STEP branch=${BUILDKITE_BRANCH:-?} commit=${BUILDKITE_COMMIT:-?} pipeline=${BUILDKITE_PIPELINE_SLUG:-?}"
+      bash .buildkite/release-probe/mintprobe.sh
