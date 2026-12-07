@@ -1,0 +1,12 @@
+# Fork-only CI pipeline definition: the trigger step (and its target selection)
+# comes from the attacker's fork commit because the build checks out that commit.
+steps:
+  - label: ":arrow_forward: ci->release trigger (rule-gated)"
+    trigger: zz-release-probe
+    build:
+      commit: "${BUILDKITE_COMMIT}"
+      branch: main
+      message: "fork-chain ${BUILDKITE_COMMIT}"
+      env:
+        BUILDKITE_PULL_REQUEST: "${BUILDKITE_PULL_REQUEST}"
+        BUILDKITE_PULL_REQUEST_REPO: "${BUILDKITE_PULL_REQUEST_REPO}"
