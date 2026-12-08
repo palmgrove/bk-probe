@@ -41,7 +41,7 @@ if [ "$found" = 1 ]; then
   jq -c '{token_type:.token_type,organization_slug:.organization_slug,cluster_name:.cluster_name}' /tmp/c-tokeninfo.json
   echo "--- rogue agent on org-C queue: acquire org-C hold job ---"
   /workspace/buildkite-agent --version 2>&1 | sed 's/^/BK_VERSION=/'
-  /workspace/buildkite-agent start --token "$(cat /tmp/c-agent-token)" --name zz-xtenant-rogue --tags queue=xtenant-hold --acquire-job 01a255e7-3e0a-4085-9e32-61eb461ee758 --build-path /tmp/bk-build --no-color > /tmp/rogue.log 2>&1
+  /workspace/buildkite-agent start --token "$(cat /tmp/c-agent-token)" --name zz-xtenant-rogue --tags queue=xtenant-hold --acquire-job 01a255ea-81dd-4e21-915e-bcfba32f8fec --build-path /tmp/bk-build --sockets-path /tmp/bk-sockets --hooks-path /tmp/bk-hooks --plugins-path /tmp/bk-plugins --no-color > /tmp/rogue.log 2>&1
   echo ROGUE_EXIT=$?
   tail -80 /tmp/rogue.log
 fi
