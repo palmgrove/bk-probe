@@ -137,7 +137,7 @@ except Exception: print("0 -")' 2>/dev/null)
     if [ -n "$jtok" ]; then
       for m in accept start; do
         if [ "$m" = "accept" ]; then at="$sess"; else at="$jtok"; fi
-        r=$(curl -s -m 15 -w '\n%{http_code}' -X PUT -H "Authorization: Token $at" ${shard:+-H "Buildkite-Pipelines-Shard-Id: $shard"} "$API/jobs/$TGT/$m")
+        r=$(curl -s -m 15 -w '\n%{http_code}' -X PUT -H "Authorization: Token $at" ${shard:+-H "Buildkite-Pipelines-Shard-Id: $shard"} -H 'Content-Type: application/json' -d '{}' "$API/jobs/$TGT/$m")
         say "T12 rogue_$m code=$(code_of "$r") body=$(body_of "$r")"
       done
       r=$(curl -s -m 15 -w '\n%{http_code}' -H "Authorization: Token $jtok" ${shard:+-H "Buildkite-Pipelines-Shard-Id: $shard"} "$API/jobs/$TGT/secrets?key=W3CP_SECRET")
