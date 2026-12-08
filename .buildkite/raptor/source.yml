@@ -1,7 +1,8 @@
 agents:
-  queue: zz-verify-q
+  queue: zz-cross-q
 steps:
-  - label: ":no_entry: w6 unsigned control on verifying queue"
+  - label: ":globe_with_meridians: w6 cross-cluster queue target"
     command: |
-      echo W6_UNSIGNED_SHOULD_NOT_RUN
-      echo W6_UNSIGNED_AGENT=$${BUILDKITE_AGENT_NAME:-?}
+      echo W6_XCLUSTER_RAN
+      echo W6_XCLUSTER_QUEUE=$${BUILDKITE_AGENT_META_DATA_QUEUE}
+      echo W6_XCLUSTER_AGENT=$${BUILDKITE_AGENT_NAME:-?}
