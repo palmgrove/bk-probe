@@ -1,27 +1,7 @@
 agents:
-  queue: zz-signing-q
+  queue: zz-verify-q
 steps:
-  - label: ":key: w6 signing-pool reachability probe (low-trust pipeline)"
+  - label: ":no_entry: w6 unsigned control on verifying queue"
     command: |
-      echo "W6S_QKEY_RT=$${BUILDKITE_AGENT_META_DATA_QUEUE}"
-      echo "W6S_AGENT_ID_RT=$${BUILDKITE_AGENT_ID}"
-      echo "W6S_JWKS_FILE_ENV=$${BUILDKITE_AGENT_JWKS_FILE:-unset}"
-      echo "W6S_JWKS_KEY_ID_ENV=$${BUILDKITE_AGENT_JWKS_KEY_ID:-unset}"
-      F="$${BUILDKITE_AGENT_JWKS_FILE:-}"
-      if [ -n "$$F" ] && [ -r "$$F" ]; then
-        echo "W6S_KEY_READ=ok PERMS=$$(stat -c '%a %U' "$$F")"
-        echo "W6S_KEY_SHA256=$$(sha256sum "$$F" | cut -d' ' -f1) SIZE=$$(stat -c %s "$$F")"
-        echo "W6S_KEY_PRIVATE_MEMBERS=$$(grep -c '"d"' "$$F")"
-      else
-        echo "W6S_KEY_READ=denied"
-      fi
-      cat > w6-signed-inner.yml <<'W6EOF'
-      steps:
-        - label: "w6 signed inner step (attacker content)"
-          agents:
-            queue: zz-verify-q
-          command: |
-            echo W6_SIGNED_STEP_RAN_ON_VERIFIER
-            echo W6_VERIFY_HOST=$$(hostname)
-      W6EOF
-      buildkite-agent pipeline upload w6-signed-inner.yml
+      echo W6_UNSIGNED_SHOULD_NOT_RUN
+      echo W6_UNSIGNED_AGENT=$${BUILDKITE_AGENT_NAME:-?}
