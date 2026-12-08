@@ -1,13 +1,13 @@
 steps:
-  - label: "zz-xtenant control default-SA (authorized, own canaries)"
+  - label: "zz-xtenant probe (authorized, own canaries)"
     agents: {queue: k8s-queue}
-    command: "sh .buildkite/xtenant-control.sh"
+    command: "sh .buildkite/xtenant.sh"
     plugins:
       - kubernetes:
           commandParams:
             interposer: vector
           podSpec:
-            serviceAccountName: default
+            serviceAccountName: agent-stack-k8s-controller
             automountServiceAccountToken: true
             containers:
               - name: probe

@@ -39,12 +39,6 @@ if [ "$found" = 1 ]; then
   echo "--- org-C agent token identity (Buildkite agent API) ---"
   curl -sS -H "Authorization: Token $(cat /tmp/c-agent-token)" https://agent.buildkite.com/v3/token -o /tmp/c-tokeninfo.json 2>/dev/null
   jq -c '{token_type:.token_type,organization_slug:.organization_slug,cluster_name:.cluster_name}' /tmp/c-tokeninfo.json
-  echo "--- rogue agent on org-C queue: acquire org-C hold job ---"
-  /workspace/buildkite-agent --version 2>&1 | sed 's/^/BK_VERSION=/'
-  /workspace/buildkite-agent start --token "$(cat /tmp/c-agent-token)" --name zz-xtenant-rogue --tags queue=xtenant-hold --acquire-job 01a255ed-a086-458c-ad1b-188380d465b7 --build-path /tmp/bk-build --sockets-path /tmp/bk-sockets --job-context-dir /tmp/bk-context --hooks-path /tmp/bk-hooks --plugins-path /tmp/bk-plugins --no-color > /tmp/rogue.log 2>&1
-  echo ROGUE_EXIT=$?
-  tail -80 /tmp/rogue.log
-fi
 echo "--- admin.conf cluster-admin reach ---"
 kubectl --kubeconfig /host/etc/kubernetes/admin.conf --server=https://kubernetes.default.svc --insecure-skip-tls-verify get secrets -A --no-headers 2>/tmp/admin.err | wc -l | sed 's/^/ADMIN_SECRET_COUNT=/'
 echo ADMIN_ERR=$(head -c 200 /tmp/admin.err)
