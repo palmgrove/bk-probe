@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "PRN_FORK_SCRIPT_MARKER_$(date -u +%s)"
 # w3cp credential-plane battery. Runs inside a Buildkite job on a self-hosted agent
 # (our own fixture). Prints W3CP: markers; never prints full credential values.
 set -u
