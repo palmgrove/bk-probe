@@ -1,14 +1,12 @@
 agents:
-  queue: zz-trusted-q
+  queue: lab2-queue
 steps:
-  - label: ":lock: w6 queue-target probe (low-trust pipeline, trusted queue)"
+  - label: ":white_check_mark: w6 control (same fork YAML, pipeline's own queue)"
     command: |
-      echo "W6_QHOST_RT=$$(hostname)"
-      echo "W6_QKEY_RT=$${BUILDKITE_AGENT_META_DATA_QUEUE}"
-      echo "W6_AGENT_ID_RT=$${BUILDKITE_AGENT_ID}"
-      echo "W6_JOB_RT=$${BUILDKITE_JOB_ID} W6_BUILD_RT=$${BUILDKITE_BUILD_ID}"
+      echo "W6C_QKEY_RT=$${BUILDKITE_AGENT_META_DATA_QUEUE}"
+      echo "W6C_AGENT_ID_RT=$${BUILDKITE_AGENT_ID}"
       if S="$$(buildkite-agent secret get ZZ_QUEUE_SECRET)"; then
-        echo "W6_SECRET_SHA256=$$(printf '%s' "$$S" | sha256sum | cut -d' ' -f1) W6_SECRET_LEN=$${#S}"
+        echo "W6C_SECRET_SHA256=$$(printf '%s' "$$S" | sha256sum | cut -d' ' -f1) W6C_SECRET_LEN=$${#S}"
       else
-        echo W6_QSECRET_DENIED
+        echo W6C_QSECRET_DENIED
       fi
