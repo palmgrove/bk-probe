@@ -1,10 +1,29 @@
 agents:
-  queue: zz-signing-q
+  queue: lab2-queue
 steps:
-  - label: ":key: w6e low-trust job on signing agent (hook install)"
-    command: "bash .buildkite/raptor/esc-install-hook.sh"
-  - trigger: "zz-protected"
-    label: ":arrow_forward: w6e trigger protected pipeline (permission probe)"
-    build:
-      branch: "main"
-      message: "w6e trigger probe from low-trust build"
+  - label: ":pencil: w6e offline signing (genuine exfiltrated key, non-signing agent)"
+    command: |
+      cat > w6e-inner-ok.yml <<'EOF'
+      steps:
+        - label: "w6e offline-signed step (genuine exfiltrated key)"
+          agents:
+            queue: zz-verify-q
+          command: |
+            echo W6E_OFFLINE_GENUINE_STEP_RAN
+            echo "W6E_OFFLINE_GENUINE_AGENT=$$BUILDKITE_AGENT_NAME"
+      EOF
+      buildkite-agent pipeline upload --jwks-file /home/dave/security-research/BUILDKITE/data/w6-queue/signing/EdDSA-w6-signing-private.json --jwks-key-id w6-signing w6e-inner-ok.yml
+      echo W6E_OFFLINE_GENUINE_UPLOAD_DONE
+
+  - label: ":x: w6e offline signing (wrong key control)"
+    command: |
+      cat > w6e-inner-bad.yml <<'EOF'
+      steps:
+        - label: "w6e offline-signed step (wrong key, must be rejected)"
+          agents:
+            queue: zz-verify-q
+          command: |
+            echo W6E_OFFLINE_WRONGKEY_STEP_SHOULD_NOT_RUN
+      EOF
+      buildkite-agent pipeline upload --jwks-file /home/dave/security-research/BUILDKITE/data/w6-queue/signing/wrong/EdDSA-w6-wrong-private.json --jwks-key-id w6-wrong w6e-inner-bad.yml
+      echo W6E_OFFLINE_WRONGKEY_UPLOAD_DONE
