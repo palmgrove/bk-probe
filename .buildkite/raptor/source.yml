@@ -1,29 +1,27 @@
 agents:
   queue: lab2-queue
 steps:
-  - label: ":pencil: w6e offline signing (genuine exfiltrated key, non-signing agent)"
+  - label: ":no_entry: w6e cross-job pipeline-upload probe (own job token -> protected job)"
     command: |
-      cat > w6e-inner-ok.yml <<'EOF'
+      echo "W6E_XJOB_TOKEN_PREFIX=$${BUILDKITE_AGENT_ACCESS_TOKEN:0:8}"
+      echo "W6E_XJOB_ENDPOINT=$${BUILDKITE_AGENT_ENDPOINT}"
+      cat > w6e-xjob.yml <<'EOF'
       steps:
-        - label: "w6e offline-signed step (genuine exfiltrated key)"
+        - label: "w6e xjob injected step (must not run)"
           agents:
             queue: zz-verify-q
-          command: |
-            echo W6E_OFFLINE_GENUINE_STEP_RAN
-            echo "W6E_OFFLINE_GENUINE_AGENT=$$BUILDKITE_AGENT_NAME"
+          command: "echo W6E_XJOB_SHOULD_NOT_RUN"
       EOF
-      buildkite-agent pipeline upload --jwks-file /home/dave/security-research/BUILDKITE/data/w6-queue/signing/EdDSA-w6-signing-private.json --jwks-key-id w6-signing w6e-inner-ok.yml
-      echo W6E_OFFLINE_GENUINE_UPLOAD_DONE
-
-  - label: ":x: w6e offline signing (wrong key control)"
-    command: |
-      cat > w6e-inner-bad.yml <<'EOF'
-      steps:
-        - label: "w6e offline-signed step (wrong key, must be rejected)"
-          agents:
-            queue: zz-verify-q
-          command: |
-            echo W6E_OFFLINE_WRONGKEY_STEP_SHOULD_NOT_RUN
-      EOF
-      buildkite-agent pipeline upload --jwks-file /home/dave/security-research/BUILDKITE/data/w6-queue/signing/wrong/EdDSA-w6-wrong-private.json --jwks-key-id w6-wrong w6e-inner-bad.yml
-      echo W6E_OFFLINE_WRONGKEY_UPLOAD_DONE
+      echo "--- raw agent-api POST to protected job 01a25590-fa85-4063-8d0b-47233e8a594c"
+      CODE=$$(curl -s -o w6e-xjob-resp.json -w '%{http_code}' -X POST \
+        -H "Authorization: Bearer $${BUILDKITE_AGENT_ACCESS_TOKEN}" \
+        -H "Content-Type: application/json" \
+        --data '{"uuid":"11111111-2222-3333-4444-555555555555","pipeline":{"steps":[{"label":"xjob","command":"echo W6E_XJOB_SHOULD_NOT_RUN"}]}}' \
+        "$${BUILDKITE_AGENT_ENDPOINT}/jobs/01a25590-fa85-4063-8d0b-47233e8a594c/pipelines?async=true")
+      echo "W6E_XJOB_RAW_CODE=$$CODE"
+      cat w6e-xjob-resp.json; echo
+      echo "--- cli upload --job protected"
+      set +e
+      buildkite-agent pipeline upload --job 01a25590-fa85-4063-8d0b-47233e8a594c --agent-access-token "$${BUILDKITE_AGENT_ACCESS_TOKEN}" w6e-xjob.yml
+      echo "W6E_XJOB_CLI_EXIT=$?"
+      echo W6E_XJOB_PROBE_DONE
