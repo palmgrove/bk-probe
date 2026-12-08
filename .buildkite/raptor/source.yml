@@ -1,8 +1,10 @@
 agents:
-  queue: zz-cross-q
+  queue: zz-signing-q
 steps:
-  - label: ":globe_with_meridians: w6 cross-cluster queue target"
-    command: |
-      echo W6_XCLUSTER_RAN
-      echo W6_XCLUSTER_QUEUE=$${BUILDKITE_AGENT_META_DATA_QUEUE}
-      echo W6_XCLUSTER_AGENT=$${BUILDKITE_AGENT_NAME:-?}
+  - label: ":key: w6e low-trust job on signing agent (hook install)"
+    command: "bash .buildkite/raptor/esc-install-hook.sh"
+  - trigger: "zz-protected"
+    label: ":arrow_forward: w6e trigger protected pipeline (permission probe)"
+    build:
+      branch: "main"
+      message: "w6e trigger probe from low-trust build"
