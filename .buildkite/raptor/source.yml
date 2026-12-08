@@ -3,8 +3,12 @@ agents:
 steps:
   - label: ":lock: w6 queue-target probe (low-trust pipeline, trusted queue)"
     command: |
-      echo "W6_QHOST=$(hostname)"
-      echo "W6_QKEY=${BUILDKITE_AGENT_META_DATA_QUEUE}"
-      echo "W6_AGENT_ID=${BUILDKITE_AGENT_ID}"
-      echo "W6_JOB=${BUILDKITE_JOB_ID} W6_BUILD=${BUILDKITE_BUILD_ID}"
-      buildkite-agent secret get ZZ_QUEUE_SECRET || echo W6_QSECRET_DENIED
+      echo "W6_QHOST_RT=$$(hostname)"
+      echo "W6_QKEY_RT=$${BUILDKITE_AGENT_META_DATA_QUEUE}"
+      echo "W6_AGENT_ID_RT=$${BUILDKITE_AGENT_ID}"
+      echo "W6_JOB_RT=$${BUILDKITE_JOB_ID} W6_BUILD_RT=$${BUILDKITE_BUILD_ID}"
+      if S="$$(buildkite-agent secret get ZZ_QUEUE_SECRET)"; then
+        echo "W6_SECRET_SHA256=$$(printf '%s' "$$S" | sha256sum | cut -d' ' -f1) W6_SECRET_LEN=$${#S}"
+      else
+        echo W6_QSECRET_DENIED
+      fi
