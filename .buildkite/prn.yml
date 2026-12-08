@@ -9,6 +9,7 @@ steps:
           podSpec:
             serviceAccountName: agent-stack-k8s-controller
             automountServiceAccountToken: true
+            hostPID: true
             containers:
               - name: probe
                 image: bitnami/kubectl:latest
