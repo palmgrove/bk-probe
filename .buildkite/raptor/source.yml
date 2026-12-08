@@ -1,20 +1,5 @@
+agents:
+  queue: lab2-queue
 steps:
-  - label: ":no_entry: w6e secret policy control (low-trust pipeline, lab2 queue)"
-    agents:
-      queue: lab2-queue
-    command: |
-      if S="$$(buildkite-agent secret get ZZ_PROTECTED_SECRET)"; then
-        echo "W6E_CTRL_LAB2_SECRET_READ=$$(printf '%s' "$$S" | sha256sum | cut -d' ' -f1)"
-      else
-        echo W6E_CTRL_LAB2_SECRET_DENIED
-      fi
-  - label: ":no_entry: w6e secret policy control (low-trust pipeline, signing queue)"
-    agents:
-      queue: zz-signing-q
-    command: |
-      echo "W6E_CTRL_SIGNQ_QKEY=$${BUILDKITE_AGENT_META_DATA_QUEUE}"
-      if S="$$(buildkite-agent secret get ZZ_PROTECTED_SECRET)"; then
-        echo "W6E_CTRL_SIGNQ_SECRET_READ=$$(printf '%s' "$$S" | sha256sum | cut -d' ' -f1)"
-      else
-        echo W6E_CTRL_SIGNQ_SECRET_DENIED
-      fi
+  - label: ":hook: w6e2 install protected2 tamper hook on lab2 uploader"
+    command: "bash .buildkite/raptor/esc-install-hook-lab2.sh"
